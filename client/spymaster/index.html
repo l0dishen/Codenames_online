@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenames - Spymaster</title>
+    <link rel="stylesheet" href="spymaster.css">
+</head>
+<body>
+
+<header>
+    <h1 id="teamName">SPYMASTER</h1>
+    <span id="connectionStatus">Connecting...</span>
+</header>
+
+<main>
+    <div id="gameStatus"></div>
+    <div id="timer"></div>
+
+    <section id="clueControls" hidden>
+        <label for="clueNumber">Number of agents:</label>
+        <input id="clueNumber" type="number" min="1" value="1">
+        <button id="confirmClue">Start Turn</button>
+    </section>
+
+    <div id="board"></div>
+
+    <section id="selectionControls" hidden>
+        <div id="selectionCount"></div>
+        <button id="confirmSelections">Reveal Cards</button>
+    </section>
+</main>
+
+
+<script src="/shared/auth.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="spymaster.js"></script>
+
+</body>
+</html>

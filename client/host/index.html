@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenames - Host</title>
+    <link rel="stylesheet" href="host.css">
+</head>
+<body>
+
+<header>
+    <h1>CODENAMES</h1>
+    <span id="connectionStatus">Connecting...</span>
+</header>
+
+<main>
+
+    <!-- LEFT SIDE: GAME AREA -->
+    <div id="gameArea">
+
+        <section id="controls">
+            <label for="gameMode">Game mode:</label>
+
+            <select id="gameMode">
+                <option value="classic">Classic</option>
+                <option value="adult">Adult (18+)</option>
+                <option value="mixed">Mixed</option>
+            </select>
+
+            <label for="turnDuration">Timer:</label>
+
+            <select id="turnDuration">
+                <option value="60">60 seconds</option>
+                <option value="120">120 seconds</option>
+                <option value="180">180 seconds</option>
+                <option value="0">Disabled</option>
+            </select>
+        </section>
+        <section id="startOptions">
+            <button id="applySettings" disabled>Apply Settings</button>
+            <button id="startGame">Start Game</button>
+            <button id="restartGame">Restart Game</button>
+        </section>
+        <div id="gameInfo">
+
+            <section id="scoreboard">
+                <div>RED remaining: <span id="redScore"></span></div>
+                <div>BLUE  remaining: <span id="blueScore"></span></div>
+            </section>
+
+            <section id="statusBar">
+                <div id="gameStatus"></div>
+                <div id="clueNumber"></div>
+            </section>
+
+            <div id="timer"></div>
+
+        </div>
+
+        <div id="board"></div>
+
+
+
+    </div>
+
+    <!-- RIGHT SIDE: QR CODE SIDEBAR -->
+    <section id="joinControls">
+
+        <h2>Join Game</h2>
+
+        <label for="publicUrl">Tunnel URL:</label>
+
+        <input id="publicUrl" type="url"
+               placeholder="https://example.trycloudflare.com">
+
+        <button id="generateCodes">Generate QR Codes</button>
+
+        <div id="joinCodes" hidden>
+
+            <div>
+                <h3>Red Spymaster</h3>
+                <img id="redQR" alt="Red team QR code">
+                <p id="redConnection">Not connected</p>
+            </div>
+
+            <div>
+                <h3>Blue Spymaster</h3>
+                <img id="blueQR" alt="Blue team QR code">
+                <p id="blueConnection">Not connected</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/shared/auth.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="host.js"></script>
+
+</body>
+</html>

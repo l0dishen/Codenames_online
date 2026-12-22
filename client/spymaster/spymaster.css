@@ -1,0 +1,38 @@
+body {
+    background: #141414;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 12px;
+    margin: 0;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.card {
+    aspect-ratio: 1.2 / 1;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    font-size: clamp(8px, 2.5vw, 16px);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    color: white;
+    padding: 3px;
+}
+
+.red { background: #b93434; }
+.blue { background: #2863b5; }
+.neutral { background: #d5c5a5; color: black; }
+.assassin { background: #080808; }
+
+.card.selected {
+    border-color: yellow;
+}
+
+.card.revealed {
+    opacity: 0.25;
+    text-decoration: line-through;
+}
