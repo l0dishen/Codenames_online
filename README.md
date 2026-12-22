@@ -26,7 +26,13 @@ A browser-based, multiplayer adaptation of Codenames designed for in-person game
 
 ### 2. Install the project dependencies
 
-Clone this repository using its GitHub clone URL, or download and extract it. Open a terminal in the project root (the directory containing `package.json`).
+Clone this repository using:
+
+```bash
+https://github.com/l0dishen/Codenames_online
+```
+
+Open a terminal in the project root (the directory containing `package.json`).
 
 ```bash
 npm ci
@@ -65,7 +71,7 @@ From the project root, run:
 npm start
 ```
 
-The launcher starts the Node.js server, attempts to establish a Cloudflare Quick Tunnel, and verifies that the public URL reaches the game server. If Cloudflare fails or times out, it attempts ngrok instead. Once startup succeeds, the host page opens in the default browser and generates the spymaster QR codes automatically.
+The launcher starts the Node.js server, attempts to establish a Cloudflare Quick Tunnel, and verifies that the public URL reaches the game server. If Cloudflare fails or times out, it tries ngrok instead. Once startup succeeds, the host page opens in the default browser and generates the spymaster QR codes automatically.
 
 1. Choose the game mode and timer duration.
 2. Click **Apply Settings** if you changed the defaults.
